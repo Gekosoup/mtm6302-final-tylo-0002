@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A personal space to save, organize, search, and manage your favourite recipes.">
+  <title>Personal Recipe Organizer</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Personal Recipe Organizer home">
+        <span class="brand-mark" aria-hidden="true">PR</span>
+        <span>Personal Recipe Organizer</span>
+      </a>
+      <span class="header-note">Your recipes, all in one place</span>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">MY COOKBOOK</p>
+        <h1 id="page-title">A little inspiration for every meal.</h1>
+        <p class="intro-copy">Keep the recipes you love organized, easy to find, and ready to make again.</p>
+      </div>
+      <a class="button button-primary" href="#recipe-form-section">
+        <span aria-hidden="true">＋</span> Add a recipe
+      </a>
+    </section>
+
+    <section class="form-panel panel" id="recipe-form-section" aria-labelledby="form-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">BUILD YOUR COLLECTION</p>
+          <h2 id="form-heading">Add a recipe</h2>
+        </div>
+        <span class="step-label">NEW RECIPE</span>
+      </div>
+
+      <form id="recipe-form" novalidate>
+        <div class="form-grid">
+          <div class="field field-wide">
+            <label for="recipe-name">Recipe name <span aria-hidden="true">*</span></label>
+            <input id="recipe-name" name="recipeName" type="text" placeholder="e.g. Creamy tomato pasta" required>
+            <small class="field-hint">Give your recipe a name you'll recognize.</small>
+          </div>
+          <div class="field">
+            <label for="recipe-category">Category</label>
+            <select id="recipe-category" name="category">
+              <option value="Other">Choose a category</option>
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Dessert">Dessert</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field field-wide">
+            <label for="recipe-ingredients">Ingredients <span aria-hidden="true">*</span></label>
+            <textarea id="recipe-ingredients" name="ingredients" rows="4" placeholder="Add one ingredient per line" required></textarea>
+            <small class="field-hint">Enter at least one ingredient. Use a new line for each item.</small>
+          </div>
+          <div class="field field-wide">
+            <label for="recipe-instructions">Preparation instructions <span aria-hidden="true">*</span></label>
+            <textarea id="recipe-instructions" name="instructions" rows="4" placeholder="Write the steps for preparing your recipe" required></textarea>
+          </div>
+        </div>
+        <div class="form-footer">
+          <p class="required-note"><span aria-hidden="true">*</span> Required fields</p>
+          <div class="form-actions">
+            <button class="button button-secondary" type="reset">Clear form</button>
+            <button class="button button-primary" type="submit">Save recipe</button>
+          </div>
+        </div>
+        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="collection-section" aria-labelledby="collection-heading">
+      <div class="collection-title-row">
+        <div>
+          <p class="eyebrow">YOUR SAVED IDEAS</p>
+          <h2 id="collection-heading">Recipe collection <span class="count" id="recipe-count">3 recipes</span></h2>
+        </div>
+        <button class="text-button danger-text" id="clear-all-button" type="button">Clear all recipes</button>
+      </div>
+
+      <div class="toolbar panel">
+        <div class="search-field">
+          <label class="visually-hidden" for="search-input">Search recipes by name</label>
+          <span aria-hidden="true" class="search-icon">⌕</span>
+          <input id="search-input" type="search" placeholder="Search your recipes...">
+        </div>
+        <div class="filter-field">
+          <label class="visually-hidden" for="category-filter">Filter by category</label>
+          <select id="category-filter">
+            <option value="all">All categories</option>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Dinner">Dinner</option>
+            <option value="Dessert">Dessert</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Representative static content for the Milestone 3 interface prototype.
+           Replace these sample cards with data-driven rendering in the final milestone. -->
+      <div class="recipe-grid" id="recipe-list" aria-live="polite">
+        <article class="recipe-card">
+          <div class="recipe-art art-pasta" aria-hidden="true"><span>🍝</span></div>
+          <div class="recipe-card-body">
+            <div class="card-meta"><span class="category-pill">Dinner</span><span class="sample-label">SAMPLE</span></div>
+            <h3>Creamy tomato pasta</h3>
+            <p>A comforting weeknight favourite with a rich tomato sauce.</p>
+            <div class="card-actions">
+              <button class="button button-small button-primary" type="button" data-demo-action="view">View recipe</button>
+              <button class="text-button" type="button" data-demo-action="edit">Edit</button>
+              <button class="text-button danger-text" type="button" data-demo-action="delete">Delete</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="recipe-card">
+          <div class="recipe-art art-pancakes" aria-hidden="true"><span>🥞</span></div>
+          <div class="recipe-card-body">
+            <div class="card-meta"><span class="category-pill">Breakfast</span><span class="sample-label">SAMPLE</span></div>
+            <h3>Fluffy weekend pancakes</h3>
+            <p>Soft, golden pancakes for a slow weekend morning.</p>
+            <div class="card-actions">
+              <button class="button button-small button-primary" type="button" data-demo-action="view">View recipe</button>
+              <button class="text-button" type="button" data-demo-action="edit">Edit</button>
+              <button class="text-button danger-text" type="button" data-demo-action="delete">Delete</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="recipe-card">
+          <div class="recipe-art art-salad" aria-hidden="true"><span>🥗</span></div>
+          <div class="recipe-card-body">
+            <div class="card-meta"><span class="category-pill">Lunch</span><span class="sample-label">SAMPLE</span></div>
+            <h3>Garden chickpea salad</h3>
+            <p>A fresh, colourful lunch with a simple lemon dressing.</p>
+            <div class="card-actions">
+              <button class="button button-small button-primary" type="button" data-demo-action="view">View recipe</button>
+              <button class="text-button" type="button" data-demo-action="edit">Edit</button>
+              <button class="text-button danger-text" type="button" data-demo-action="delete">Delete</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Prepared empty and no-results states. They are hidden in the normal prototype view. -->
+      <div class="empty-state panel" id="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">♡</div>
+        <h3>No recipes yet</h3>
+        <p>Add your first recipe to get started.</p>
+        <a class="button button-primary" href="#recipe-form-section">Add your first recipe</a>
+      </div>
+      <div class="empty-state panel" id="no-results-state" hidden>
+        <div class="empty-icon" aria-hidden="true">⌕</div>
+        <h3>No recipes found</h3>
+        <p>Try another search or clear your filters.</p>
+        <button class="button button-secondary" id="clear-filters-button" type="button">Clear search and filters</button>
+      </div>
+    </section>
+
+    <!-- Details panel is prepared for the final JavaScript implementation. -->
+    <section class="details-panel panel" id="recipe-details" aria-labelledby="details-heading" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">RECIPE DETAILS</p><h2 id="details-heading">Recipe name</h2></div>
+        <button class="text-button" type="button" id="close-details-button">Close details</button>
+      </div>
+      <div class="details-grid">
+        <div><h3>Ingredients</h3><ul id="details-ingredients"><li>Ingredient list will appear here.</li></ul></div>
+        <div><h3>Preparation instructions</h3><p id="details-instructions">Preparation steps will appear here.</p></div>
+      </div>
+    </section>
+
+    <section class="state-reference panel" aria-labelledby="states-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">PROTOTYPE REFERENCE</p><h2 id="states-heading">Interface feedback examples</h2></div>
+        <span class="step-label">STATIC EXAMPLES</span>
+      </div>
+      <div class="feedback-examples">
+        <div class="feedback success"><strong>Success:</strong> Recipe saved successfully.</div>
+        <div class="feedback error"><strong>Error:</strong> Please enter a recipe name.</div>
+        <div class="feedback neutral"><strong>Saving:</strong> Saving your recipe…</div>
+      </div>
+      <p class="state-note">These examples document the planned feedback styles. They are not live notifications in this prototype.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Personal Recipe Organizer</span>
+      <span>Made for keeping good food ideas close.</span>
+    </div>
+  </footer>
+
+  <!-- Clear-all confirmation dialog markup, to be connected in the final milestone. -->
+  <dialog id="clear-confirmation" aria-labelledby="confirm-heading">
+    <form method="dialog" class="dialog-content">
+      <p class="eyebrow">PLEASE CONFIRM</p>
+      <h2 id="confirm-heading">Clear all recipes?</h2>
+      <p>This action cannot be undone. All saved recipes will be removed from this browser.</p>
+      <div class="form-actions">
+        <button class="button button-secondary" value="cancel">Cancel</button>
+        <button class="button button-danger" value="confirm">Delete all recipes</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
